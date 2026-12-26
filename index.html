@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>TTS Pillar Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f9,#14161b);--card:light-dark(#fff,#1d2027);--soft:light-dark(#f9fafb,#23272f);--ink:light-dark(#1e222e,#eceef2);--mute:light-dark(#5c6474,#a5acba);--line:light-dark(#e3e6eb,#343a45);--track:light-dark(#eceef2,#323843);
+--p1:light-dark(#257de0,#338ced);--p1p:light-dark(#b5d3f7,#234f82);--p2:light-dark(#f47230,#e76624);--p2p:light-dark(#fbcdb5,#7a3d1e);--p3:light-dark(#00b894,#00a888);--p3p:light-dark(#b3eadf,#0d5548);
+--up:light-dark(#1f7a4f,#5fc994);--down:light-dark(#b9282b,#ff8d8a);--done:light-dark(#3b9b6b,#4cae7e);--prog:light-dark(#649bd8,#5b8fc9);--not:light-dark(#c9cdd6,#596070);--block:light-dark(#d23c3c,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{max-width:1200px;margin:auto;padding:48px 32px 56px}
+h1,h2,h4{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:38px;letter-spacing:-.01em}h2{font-size:25px}h4{font-size:19px}
+h3{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 12px}
+p{margin:0}.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute)}
+b,.n{font-weight:600;font-variant-numeric:tabular-nums}
+header,.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+header{margin-bottom:32px}header p{margin-top:8px;font-size:16px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.key span{display:flex;align-items:center;gap:7px}.key i{width:18px;height:11px;border-radius:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;margin-top:24px}
+.pillar{border-top:4px solid var(--c)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+.g3 .card{margin:0;padding:24px}
+.big{font-size:42px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;margin:8px 0}
+.track{height:8px;background:var(--track);border-radius:9px;overflow:hidden;margin:14px 0 8px}.track i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.pace{font-size:14px;font-weight:500}.up{color:var(--up)}.down{color:var(--down)}
+.rule{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.sec{margin-top:32px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:15px 16px;font-size:14px}.tile .v{font-size:25px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}
+.lead{display:inline-block;margin-top:10px;border:1px solid var(--c);border-radius:99px;padding:2px 11px;font-size:13px;font-weight:500}
+.head{align-items:flex-start;margin-bottom:26px}.plan{width:300px;max-width:100%;font-size:14px}.plan>div:first-child{display:flex;justify-content:space-between}
+.seg{display:flex;gap:2px;height:8px;border-radius:9px;overflow:hidden;margin:8px 0 6px}
+.plan .key{gap:4px 12px}.plan .key i{width:9px;height:9px}
+.row{display:grid;grid-template-columns:minmax(100px,170px) minmax(0,1fr) 60px;gap:12px;align-items:center;margin-bottom:11px;font-size:14px}.row .n{text-align:right}
+.bar{display:flex;gap:2px;height:20px}.bar i{height:100%;min-width:2px}.bar i:last-child{border-radius:0 4px 4px 0}
+.mk{border:1px solid var(--line);border-radius:9px;padding:18px}.mk .mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:end;gap:8px;margin-bottom:7px;font-size:13px}.mrow .n{text-align:right;font-size:14px;line-height:1}.mrow i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--p2);margin-top:3px}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}dt{font-size:13px;color:var(--mute)}dd{margin:0;font-size:17px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{white-space:nowrap;font-size:13px;font-weight:500;color:var(--mute)}th,td{padding:8px 0 8px 12px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}.full{min-width:680px}.full .grp td{font-weight:600;padding-top:20px}
+summary{cursor:pointer;font:600 21px "Source Serif 4",Georgia,serif;min-height:32px}summary:focus-visible{outline:2px solid var(--p1);outline-offset:4px}
+svg{display:block;width:100%;min-width:800px}svg text{fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}svg .l{fill:var(--mute);font-size:12.5px}svg .s{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:7px;white-space:pre-line;max-width:240px}
+.ttl{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;margin-bottom:4px}
+.lanes{display:grid;gap:10px}.lane{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.lname{align-self:center;padding:0 0 0 18px;font-weight:600}.stage{padding:14px 8px 14px 16px;border-left:1px solid var(--line);font-size:14px}
+.cnt{font-size:24px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}.cnt sup{font-size:13px;font-weight:600;margin-left:5px;color:var(--mute);line-height:0}.sub{font-size:13px;color:var(--mute)}.sub span{display:block;font-weight:500}
+.now{border:2px solid var(--p1);background:var(--card)}.now .cnt{font-size:30px;line-height:1.2}.now .cnt sup{color:var(--ink);font-size:14px}
+@media(max-width:860px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lane{display:block}.lname{padding:14px 12px 10px}.stage{border-left:0;border-top:1px solid var(--line);padding:10px 12px;min-height:134px}.now .cnt,.cnt{font-size:22px;line-height:1.35}main{padding:28px 16px 40px}.g3,.g21{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:20px}h1{font-size:32px}.row{grid-template-columns:100px minmax(0,1fr) 52px}}
+</style></head><body>
+<main id="app"></main><div id="tip" hidden></div>
+<script type="application/json" id="data">
+{
+"asOf":"2026-12-26",
+"copied":"26 December 2026",
+"range":"May to 21 December 2026",
+"periods":[{"label": "May 2026 – Oct 2026", "months": 6.0}, {"label": "Nov 2026 to present", "months": 1.677}],
+"metrics":[["mobilized", "Mobilized", "Technology Talent Development (Semicolon)", 20282, 1886, 60000.0], ["mobilized_idp", "Mobilized: IDP", "Technology Talent Development (Semicolon)", 2039, 125, null], ["mobilized_pwd", "Mobilized: PWD", "Technology Talent Development (Semicolon)", 394, 64, null], ["baseline", "Baseline assessment", "Technology Talent Development (Semicolon)", 5185, 697, null], ["orientation", "Orientation", "Technology Talent Development (Semicolon)", 1781, 327, null], ["trained", "Trained / work-enabled", "Technology Talent Development (Semicolon)", 1607, 297, 30000.0], ["trained_idp", "Trained: IDP", "Technology Talent Development (Semicolon)", 111, 11, null], ["trained_pwd", "Trained: PWD", "Technology Talent Development (Semicolon)", 35, 8, null], ["trained_rural", "Trained: Rural", "Technology Talent Development (Semicolon)", 84, 17, null], ["endline", "Endline assessment", "Technology Talent Development (Semicolon)", 1377, 24, null], ["bpo_partners", "BPO partners (running total)", "Transitioning Youth to Work (Univelcity)", 8, 2, null], ["requests_total", "Total job requests", "Transitioning Youth to Work (Univelcity)", 324, 443, null], ["requests_filled", "Filled requests", "Transitioning Youth to Work (Univelcity)", 8, 14, null], ["requests_open", "Open requests", "Transitioning Youth to Work (Univelcity)", 316, 429, null], ["handover", "BPO handover (introductions)", "Transitioning Youth to Work (Univelcity)", 38, 728, null], ["handover_idp", "BPO handover: IDP", "Transitioning Youth to Work (Univelcity)", 3, 65, null], ["handover_pwd", "BPO handover: PWD", "Transitioning Youth to Work (Univelcity)", 0, 14, null], ["rejected", "Rejected or withdrawn", "Transitioning Youth to Work (Univelcity)", 3, 5, null], ["assessing", "Still being assessed", "Transitioning Youth to Work (Univelcity)", 29, 681, null], ["hired", "Hired", "Transitioning Youth to Work (Univelcity)", 22, 32, null], ["hired_idp", "Hired: IDP", "Transitioning Youth to Work (Univelcity)", 0, 4, null], ["hired_pwd", "Hired: PWD", "Transitioning Youth to Work (Univelcity)", 1, 2, null], ["in_work", "Youth in work", "Transitioning Youth to Work (Univelcity)", 21, 14, 25000.0], ["in_work_idp", "Youth in work: IDP", "Transitioning Youth to Work (Univelcity)", 0, 2, null], ["in_work_pwd", "Youth in work: PWD", "Transitioning Youth to Work (Univelcity)", 1, 2, null], ["in_work_rural", "Youth in work: Rural", "Transitioning Youth to Work (Univelcity)", 0, 1, null], ["seats", "Infrastructure seats unlocked", "Policy & Ecosystem Advocacy (PIC)", 3272, 1500, null]],
+"tasks":[["Univelcity", "Done", "2026-10-31"], ["Univelcity", "Done", "2026-10-31"], ["Univelcity", "Done", "2026-11-30"], ["Univelcity", "In progress", "2026-11-30"], ["Univelcity", "In progress", "2026-12-31"], ["Univelcity", "Not started", "2027-01-31"], ["Univelcity", "Not started", "2027-01-31"], ["Univelcity", "In progress", "2026-12-31"], ["Univelcity", "In progress", "2026-11-30"], ["Univelcity", "Not started", "2026-11-30"], ["Univelcity", "Done", "2026-11-30"], ["Univelcity", "Not started", "2026-11-30"], ["Univelcity", "Not started", "2026-12-31"], ["Univelcity", "In progress", "2027-01-31"], ["Univelcity", "In progress", "2027-01-31"], ["Univelcity", "In progress", "2027-01-31"], ["Univelcity", "In progress", "2027-01-31"], ["Univelcity", "In progress", "2027-01-31"], ["Univelcity", "In progress", "2027-02-28"], ["Semicolon", "Done", "2026-06-30"], ["Semicolon", "In progress", "2026-07-31"], ["Semicolon", "In progress", "2026-07-31"], ["Semicolon", "In progress", "2026-07-31"], ["Semicolon", "In progress", "2026-10-31"], ["Semicolon", "In progress", "2026-09-30"], ["Semicolon", "Not started", "2026-12-31"], ["Semicolon", "Not started", "2026-10-31"], ["Semicolon", "Not started", "2027-02-28"], ["Semicolon", "In progress", "2026-12-31"], ["Semicolon", "In progress", "2026-12-31"], ["Semicolon", "In progress", "2027-02-28"], ["Semicolon", "In progress", "2027-02-28"], ["PIC", "Done", "2026-06-30"], ["PIC", "Done", "2026-06-30"], ["PIC", "Done", "2026-07-31"], ["PIC", "In progress", "2026-07-31"], ["PIC", "In progress", "2026-07-31"], ["PIC", "In progress", "2026-07-31"], ["PIC", "In progress", "2026-07-31"], ["PIC", "In progress", "2026-08-31"], ["PIC", "Done", "2026-08-31"], ["PIC", "In progress", "2026-08-31"], ["PIC", "In progress", "2026-08-31"], ["PIC", "In progress", "2026-09-30"], ["PIC", "In progress", "2026-09-30"], ["PIC", "Not started", "2026-10-31"], ["PIC", "Not started", "2026-09-30"], ["PIC", "Not started", "2026-10-31"], ["PIC", "Not started", "2026-11-30"], ["PIC", "Not started", "2026-11-30"], ["PIC", "Not started", "2026-12-31"], ["PIC", "Not started", "2027-01-31"], ["PIC", "In progress", "2026-09-30"], ["PIC", "Not started", "2026-12-31"], ["PIC", "Not started", "2027-02-28"]],
+"pipeline":{"companies": 10, "unassigned": 0, "segments": [{"market": "Nigeria", "type": "BPO", "stages": [10, 10, 10, 10, 10], "lost": 0, "seats": 1151, "hired": 36, "inWork": 36}, {"market": "Nigeria", "type": "Corporate", "stages": [0, 0, 0, 0, 0], "lost": 0, "seats": 0, "hired": 0, "inWork": 0}, {"market": "US", "type": "BPO", "stages": [0, 0, 0, 0, 0], "lost": 0, "seats": 0, "hired": 0, "inWork": 0}, {"market": "US", "type": "Corporate", "stages": [0, 0, 0, 0, 0], "lost": 0, "seats": 0, "hired": 0, "inWork": 0}, {"market": "EU/UK", "type": "BPO", "stages": [0, 0, 0, 0, 0], "lost": 0, "seats": 0, "hired": 0, "inWork": 0}, {"market": "EU/UK", "type": "Corporate", "stages": [0, 0, 0, 0, 0], "lost": 0, "seats": 0, "hired": 0, "inWork": 0}]}
+}
+</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const M={};D.metrics.forEach(([key,name,group,a,b,target])=>M[key]={key,name,group,a,b,target});
+const PA=D.periods[0],PB=D.periods[1];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=(n,d=0)=>n==null||!isFinite(n)?'–':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=k=>M[k].a+M[k].b, pct=r=>r==null?'–':f(r*100,1)+'%';
+// Periods differ in length, so change is measured on the monthly rate.
+const pace=k=>k==='bpo_partners'?null:M[k].a===0?'new':((M[k].b/PB.months)/(M[k].a/PA.months)-1)*100;
+const raw=k=>M[k].a===0?'new':(M[k].b/M[k].a-1)*100;
+const chg=c=>c==null?'–':c==='new'?'new':(c>0?'+':'')+f(c,1)+'%';
+const paceLine=(k,suffix='')=>{const m=M[k];
+ if(m.a+m.b<20)return `<p class="mute">${f(m.a)} in ${PA.label}, ${f(m.b)} since Nov 2026</p>`; // percentages mislead on tiny counts
+ const c=pace(k);return `<p class="pace ${c<0?'down':'up'}">${c<0?'↓':'↑'} Monthly pace ${c<0?'down':'up'} ${f(Math.abs(c),1)}%${suffix}</p>`};
+const bar=(k,c,max)=>{const m=M[k],w=v=>v/max*100;return `<div class="bar" data-tip="${esc(m.name)}\n${PA.label}: ${f(m.a)}\n${PB.label}: ${f(m.b)}">${m.a?`<i style="width:${w(m.a)}%;background:var(--${c}p)"></i>`:''}${m.b?`<i style="width:${w(m.b)}%;background:var(--${c})"></i>`:''}</div>`};
+const rows=(list,c)=>{const max=Math.max(...list.map(r=>T(r[1])));return list.map(([l,k])=>`<div class="row"><span>${l}</span>${bar(k,c,max)}<span class="n">${f(T(k))}</span></div>`).join('')};
+const tile=(l,v,sub)=>`<div class="tile"><p class="mute">${l}</p><p class="v">${v}</p>${sub}</div>`;
+const share=(items,base,word)=>`<div class="g3">${items.map(([l,k])=>tile(l,f(T(k)),`<p class="mute">${pct(T(k)/T(base))} of all ${word}</p>${paceLine(k)}`)).join('')}</div>`;
+
+const legend=c=>`<div class="key"><span><i style="background:var(--${c}p)"></i>${PA.label}</span><span><i style="background:var(--${c})"></i>${PB.label}</span></div>`;
+const headline=(k,l)=>{const r=T(k)/M[k].target;return `<div class="card"><p class="mute">${l}</p><p class="big">${f(T(k))}</p><p class="mute">of ${f(M[k].target)} target</p><div class="track"><i style="width:${Math.min(100,r*100)}%"></i></div><p><b>${pct(r)}</b> of target</p><div class="rule">${paceLine(k,' since Nov 2026')}</div></div>`};
+
+const plan=lead=>{const t=D.tasks.filter(x=>x[0]===lead),late=t.filter(x=>x[1]!=='Done'&&x[2]<D.asOf).length;
+ const s=[['Done','done'],['In progress','prog'],['Not started','not'],['Blocked','block']].map(([l,c])=>[l,c,t.filter(x=>x[1]===l).length]).filter(x=>x[2]);
+ return `<div class="plan"><div><span><b>${t.filter(x=>x[1]==='Done').length}</b> of ${t.length} workplan tasks done</span><span class="${late?'down':'mute'}">${late} overdue</span></div><div class="seg">${s.map(([,c,n])=>`<i style="flex:${n};background:var(--${c})"></i>`).join('')}</div><div class="key">${s.map(([l,c,n])=>`<span><i style="background:var(--${c})"></i>${l} ${n}</span>`).join('')}</div></div>`};
+const pillar=(title,lead,c,body)=>`<section class="card pillar" style="--c:var(--${c})"><div class="head"><div><h2>${title}</h2><span class="lead">Lead: ${lead}</span></div>${plan(lead)}</div>${body}</section>`;
+
+// Employer pipeline. stages[] is cumulative: companies that reached each stage or went further.
+const P=D.pipeline,sum=g=>P.segments.reduce((t,s)=>t+g(s),0);
+const STG=['Identified leads','1st meeting engagements','Follow-up meeting engagements','MoUs / signed partnerships','Requests materialized'];
+const market=mk=>{const segs=P.segments.filter(s=>s.market===mk&&s.stages[0]),n=segs.reduce((t,s)=>t+s.stages[0],0);
+ return `<div class="mk"><div class="mhead"><h4>${mk}</h4><span class="note">${n} ${n===1?'lead':'leads'}</span></div>${segs.map(s=>`<p style="margin-bottom:8px"><b>${s.type==='BPO'?'BPOs':'Corporate businesses'}</b>${s.lost?` <span class="note">${s.lost} lost</span>`:''}</p>${STG.map((l,i)=>`<div class="mrow"><div><span class="mute">${l}</span><i style="width:${s.stages[i]/s.stages[0]*100}%"></i></div><span class="n">${f(s.stages[i])}</span></div>`).join('')}<dl>${[['Seats requested',s.seats],['Hired',s.hired],['Youth in work',s.inWork]].map(([l,v])=>`<div><dt>${l}</dt><dd>${f(v)}</dd></div>`).join('')}</dl>`).join('')||'<p class="mute">No companies on the pipeline board yet.</p>'}</div>`};
+
+const overview=()=>{
+ const W=1120,H=450,CY=272,R=78,HR=46,HY=CY-R-72,CX=W/2,PAD=20,SIDE=CX-R-14-PAD;
+ const sup=[['Mobilized',T('mobilized')],['Baseline',T('baseline')],['Orientation',T('orientation')],['Trained /|work-enabled',T('trained')],['Introduced|to employers',T('handover')]];
+ const dem=[['Leads|identified',0],['1st|meetings',1],['Follow-up|meetings',2],['MoUs|signed',3],['Requests|materialized',4]].map(([l,i])=>[l,sum(s=>s.stages[i])]).concat([['Seats|requested',sum(s=>s.seats)]]);
+ const max=Math.max(...sup.concat(dem).map(s=>s[1])),h=v=>v>0?14+206*Math.log10(v+1)/Math.log10(max+1):14,mid=h(T('in_work'));
+ const side=(st,d,c)=>{const w=SIDE/st.length;return st.map(([l,v],i)=>{const o=d>0?PAD+i*w:W-PAD-i*w,n=o+d*(w-3),a=h(v),b=st[i+1]?h(st[i+1][1]):mid,x=o+d*w/2,ls=l.split('|'),y=CY-Math.max(a,b)/2-12;
+  return `<polygon data-tip="${l.replace('|',' ')}: ${f(v)}" points="${o},${CY-a/2} ${n},${CY-b/2} ${n},${CY+b/2} ${o},${CY+a/2}" fill="var(--${c})" opacity="${.3+.7*(i+1)/st.length}"/><text x="${x}" y="${y-(ls.length-1)*15-18}" font-size="17" font-weight="600">${f(v)}</text>${ls.map((t,j)=>`<text class="l" x="${x}" y="${y-(ls.length-1-j)*15}">${t}</text>`).join('')}`}).join('')};
+ return `<section class="card"><div class="head" style="margin-bottom:8px"><div><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin-top:6px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p></div><div class="key"><span><i style="background:var(--p1)"></i>Talent supply</span><span><i style="background:var(--p2)"></i>Employer demand</span></div></div>
+ <div class="scroll" id="ov"><svg viewBox="0 55 ${W} ${H-55}" role="img" aria-label="Talent supply and employer demand converging on ${f(T('hired'))} hired and ${f(T('in_work'))} youth in work">${side(sup,1,'p1')}${side(dem,-1,'p2')}
+ <circle cx="${CX}" cy="${CY}" r="${R}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+ <path d="M${CX} ${CY-R}A${R} ${R} 0 0 0 ${CX} ${CY+R}" fill="none" stroke="var(--p1)" stroke-width="5"/><path d="M${CX} ${CY-R}A${R} ${R} 0 0 1 ${CX} ${CY+R}" fill="none" stroke="var(--p2)" stroke-width="5"/>
+ <text class="s" x="${CX}" y="${CY+8}" font-size="44">${f(T('in_work'))}</text><text class="l" x="${CX}" y="${CY+32}">Youth in work</text>
+ <path d="M${CX} ${HY+HR+3}V${CY-R-6}m-5 -6l5 6l5 -6" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
+ <circle cx="${CX}" cy="${HY}" r="${HR}" fill="var(--card)" stroke="var(--mute)"/><text class="s" x="${CX}" y="${HY+5}" font-size="25">${f(T('hired'))}</text><text class="l" x="${CX}" y="${HY+24}">Hired</text>
+ <text class="l" x="${PAD}" y="${H-10}" style="text-anchor:start">Participants →</text><text class="l" x="${W-PAD}" y="${H-10}" style="text-anchor:end">← Employers, all markets</text></svg></div>
+ </section>`};
+
+const conv=()=>{const st=[['Mobilized','mobilized'],['Baseline','baseline'],['Orientation','orientation'],['Trained','trained'],['Endline','endline']];
+ const lane=(p,s,cls)=>`<div class="lane ${cls}"><p class="lname">${p.label}</p>${st.map(([l,k],i)=>{const v=M[k][s];if(!i)return `<div class="stage"><p class="mute">${l}</p><p class="cnt">${f(v)}</p><p class="sub">Starting point</p></div>`;
+  const q=st[i-1],rate=x=>M[q[1]][x]?M[k][x]/M[q[1]][x]:null,c=rate(s),d=s==='b'&&c!=null&&rate('a')!=null?(c-rate('a'))*100:null;
+  return `<div class="stage"><p class="mute">${l}</p><p class="cnt">${f(v)}<sup>${pct(c)}</sup></p><p class="sub">of ${q[0].toLowerCase()}${d==null?'':` <span class="${d<0?'down':'up'}">${d<0?'↓':'↑'} ${f(Math.abs(d),1)} pts vs ${PA.label}</span>`}</p></div>`}).join('')}</div>`;
+ return `<div class="sec"><h3>Stage-to-stage conversion</h3><div class="lanes">${lane(PA,'a','')}${lane(PB,'b','now')}</div></div>`};
+
+const full=()=>{const g=[...new Set(D.metrics.map(m=>m[2]))];return `<details class="card"><summary>Full figures</summary><div class="scroll" style="margin-top:14px"><table class="full"><thead><tr><th>Measure</th><th>${PA.label}</th><th>${PB.label}</th><th>Both periods</th><th>% change</th><th>Per-month % change</th></tr></thead><tbody>${g.map(x=>`<tr class="grp"><td colspan="6">${esc(x)}</td></tr>`+D.metrics.filter(m=>m[2]===x).map(([k,n,,a,b])=>`<tr><td>${esc(n)}</td><td>${f(a)}</td><td>${f(b)}</td><td><b>${f(T(k))}</b></td><td>${k==='bpo_partners'?'–':chg(raw(k))}</td><td>${chg(pace(k))}</td></tr>`).join('')).join('')}</tbody></table></div></details>`};
+
+const seatRate=[[PA.label,M.seats.a/PA.months,'p3p'],[PB.label,M.seats.b/PB.months,'p3']],sm=Math.max(...seatRate.map(r=>r[1]));
+document.getElementById('app').innerHTML=`
+<header><div><h1>TTS Pillar Dashboard</h1><p class="mute">Data source: monday.com</p></div></header>
+<div class="g3">${headline('mobilized','Women mobilized')}${headline('trained','Trained / work-enabled')}${headline('in_work','Youth in work')}</div>
+${overview()}
+${pillar('Technology Talent Development','Semicolon','p1',`<div class="ttl"><h3>Participant funnel</h3>${legend("p1")}</div>${rows([['Mobilized','mobilized'],['Baseline assessment','baseline'],['Orientation','orientation'],['Trained / work-enabled','trained'],['Endline assessment','endline']],'p1')}${conv()}<div class="sec"><h3>Inclusion Tracker</h3>${share([['Internally displaced (IDP)','trained_idp'],['Women with disabilities (PWD)','trained_pwd'],['Rural women','trained_rural']],'trained','trained')}</div>`)}
+${pillar('Transitioning Youth to Work','Univelcity','p2',`<div class="g4">${tile('BPO partners',f(T('bpo_partners')),'<p class="mute">running total</p>')}${tile('Job requests',f(T('requests_total')),paceLine('requests_total'))}${tile('Requests filled',f(T('requests_filled')),`<p class="mute">${pct(T('requests_filled')/T('requests_total'))} fulfilment</p>`)}${tile('Open requests',f(T('requests_open')),'<p class="mute">still to fill</p>')}</div>
+<div class="sec"><h3>Employer pipeline by market</h3><div class="g3" style="align-items:start">${['Nigeria','US','EU/UK'].map(market).join('')}</div><p class="note" style="margin-top:10px">Counted from ${P.companies} companies on the BPO & Corporate Pipeline board. Each stage includes companies that went further.${P.unassigned?` ${P.unassigned} without a market or business type are not shown.`:''}</p></div>
+<div class="sec"><div class="ttl"><h3>Where introductions stand</h3>${legend("p2")}</div>${rows([['Still being assessed','assessing'],['Hired','hired'],['Rejected or withdrawn','rejected']],'p2')}</div>
+<div class="sec"><h3>TYW Inclusion Tracker</h3>${share([['Internally displaced (IDP)','in_work_idp'],['Women with disabilities (PWD)','in_work_pwd'],['Rural women','in_work_rural']],'in_work','in work')}</div>`)}
+${pillar('Policy and Ecosystem Advocacy','PIC','p3',`<div class="g21" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><h3>Infrastructure seats unlocked</h3><p class="big">${f(T('seats'))}</p>${paceLine('seats',' since Nov 2026')}</div><div><h3>Seats unlocked per month</h3>${seatRate.map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${v/sm*100}%;background:var(--${c})"></i></div><span class="n">${f(v)}</span></div>`).join('')}</div></div>`)}
+${full()}`;
+const ov=document.getElementById('ov');ov.scrollLeft=(ov.scrollWidth-ov.clientWidth)/2; // phones open on the centre
+const tip=document.getElementById('tip');
+addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');tip.hidden=!t;if(t){tip.textContent=t.dataset.tip;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=Math.min(e.clientY+16,innerHeight-tip.offsetHeight-8)+'px'}});
+}
+</script></body></html>
