@@ -50,7 +50,8 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;bord
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{white-space:nowrap;font-size:13px;font-weight:500;color:var(--mute)}th,td{padding:8px 0 8px 12px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
 .scroll{overflow-x:auto}.full{min-width:680px}.full .grp td{font-weight:600;padding-top:20px}
 summary{cursor:pointer;font:600 21px "Source Serif 4",Georgia,serif;min-height:32px}summary:focus-visible{outline:2px solid var(--p1);outline-offset:4px}
-svg{display:block;width:100%;min-width:800px}svg text{fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}svg .l{fill:var(--mute);font-size:13px}svg .s{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+svg{display:block;width:100%;min-width:740px}svg text{fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}svg .l{fill:var(--mute);font-size:13px}svg .s{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+.st rect{fill:var(--ink);opacity:0;transition:opacity .15s}.st:hover rect{opacity:.05}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:7px;white-space:pre-line;max-width:240px}
 .ttl{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;margin-bottom:4px}
 .lanes{display:grid;gap:10px}.lane{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:var(--soft)}
@@ -62,7 +63,7 @@ svg{display:block;width:100%;min-width:800px}svg text{fill:var(--ink);text-ancho
 <main><header><div><h1>TTS Pillar Dashboard</h1><p class="mute">Data source: monday.com</p></div><div class="rf"><span id="rmsg" role="status"></span><button id="refresh" type="button" title="Get the latest figures from monday.com" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Refresh</span></button></div></header><div id="app"></div></main><div id="tip" hidden></div>
 <script type="application/json" id="data">
 {
-"at":1798476234541,
+"at":1798482575755,
 "asOf":"2026-12-28",
 "webinar":"ok",
 "copied":"28 December 2026",
@@ -112,30 +113,42 @@ const market=mk=>{const segs=P.segments.filter(s=>s.market===mk&&s.stages[0]),n=
 
 // The five stages both work-enabling services go through: [label, trainings, webinars, both, note while webinars have no figure].
 const FIVE=[['Mobilized','mobilized','web_mobilized','wes_mobilized'],['Baseline','baseline','web_baseline','','Not applicable'],['Orientation','orientation','web_orientation','wes_orientation'],['Trained','trained','webinar_attendees','work_enabled'],['Endline','endline','web_endline','','None yet']];
-// Participants are one funnel tapering towards the outcome, split along its length: trainings on top, webinars below, both services together in between.
-// The funnel's height follows the total at each stage (compressed, so 11 and 22,416 both stay readable). The two halves are equal: the split shows the services, not their size.
+// Participants are one funnel tapering towards the outcome, split along its length: trainings on top, webinars below, both services together in the band between.
+// The outline follows the total at each stage (compressed, so 11 and 22,416 both stay readable). The two halves are equal: the split shows the services, not their size.
 const overview=()=>{
- const W=1180,H=424,CY=250,CX=640,R=74,HR=44,HY=CY-R-68,X0=104,c=73,X1=X0+5*c,END=CX-R-12,D0=CX+R+12,D1=W-14,gap=22;
+ const W=1180,H=398,CY=238,CX=640,R=78,HR=42,HY=CY-R-68,X0=98,c=74,X1=X0+5*c,IN=CX-R,OUT=CX+R,D1=W,gap=21,LY=CY-164;
  const dem=[['Leads|identified',0],['1st|meetings',1],['Follow-up|meetings',2],['MoUs|signed',3],['Requests|materialized',4]].map(([l,i])=>[l,sum(s=>s.stages[i])]).concat([['Seats|requested',sum(s=>s.seats)]]);
- const both=FIVE.map(s=>T(s[1])+T(s[2])),max=Math.max(...both,...dem.map(d=>d[1])),h=v=>v>0?54+246*(v/max)**.4:54,intro=T('handover'),mid=h(T('in_work'));
- const label=(x,top,l)=>l.split('|').map((t,j,q)=>`<text class="l" x="${x}" y="${top-9-(q.length-1-j)*15}">${t}</text>`).join('');
- const num=(x,y,v,size=17)=>`<text x="${x}" y="${y+size*.35}" font-size="${size}" font-weight="600">${v}</text>`;
- const poly=(x,n,a,b,p,q,fill,o,more='')=>`<polygon points="${x},${a} ${n},${b} ${n},${q} ${x},${p}" fill="var(--${fill})" opacity="${o}"${more}/>`;
- const left=FIVE.map((s,i)=>{const x=X0+i*c,n=x+c-3,m=x+(c-3)/2,A=h(both[i])/2,B=h(i<4?both[i+1]:intro)/2,o=.26+.07*i,half=(A+B)/2,yT=CY-(half+gap)/2,yW=CY+(half+gap)/2,tr=T(s[1]),wb=T(s[2]),why=s[4]||'Data pending';
-  return `<g data-tip="${s[0]}\nTrainings: ${f(tr)}\nWebinars: ${wb?f(wb):why.toLowerCase()}\nTotal: ${f(both[i])}">${poly(x,n,CY-A,CY-B,CY-gap,CY-gap,'p1',o)}${poly(x,n,CY-gap+3,CY-gap+3,CY+gap-3,CY+gap-3,'mute',.13)}${wb?poly(x,n,CY+gap,CY+gap,CY+A,CY+B,'web',o):`<polygon points="${x+.5},${CY+gap+.5} ${n-.5},${CY+gap+.5} ${n-.5},${CY+B-.5} ${x+.5},${CY+A-.5}" fill="var(--web)" fill-opacity=".05" stroke="var(--web)" stroke-dasharray="4 4"/>`}${num(m,yT,f(tr))}${num(m,CY,f(both[i]),18)}${wb?num(m,yW,f(wb)):(half>50?why.split(' '):[why]).map((t,j,q)=>`<text class="l" x="${m}" y="${yW+4+(j-(q.length-1)/2)*15}">${t}</text>`).join('')}</g>${label(m,CY-A,s[0])}`}).join('');
- const side=(y,col,l)=>`${col?`<rect x="14" y="${y-6}" width="12" height="12" rx="3" fill="var(--${col})"/>`:''}<text x="${col?32:14}" y="${y+5}" font-size="14" font-weight="600" style="text-anchor:start">${l}</text>`;
- const yy=((h(both[0])+h(both[1]))/4+gap)/2,I=h(intro)/2;
- const w=(D1-D0)/dem.length,right=dem.map(([l,v],i)=>{const o=D1-i*w,n=o-w+3,A=h(v)/2,B=(dem[i+1]?h(dem[i+1][1]):mid)/2;return `<g data-tip="${l.replace('|',' ')}: ${f(v)}">${poly(o,n,CY-A,CY-B,CY+A,CY+B,'p2',.26+.07*i)}${num(o-w/2+1.5,CY,f(v))}</g>${label(o-w/2,CY-Math.max(A,B),l)}`}).join('');
- return `<section class="card"><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin:6px 0 12px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p>
+ const both=FIVE.map(s=>T(s[1])+T(s[2])),intro=T('handover'),max=Math.max(...both,...dem.map(d=>d[1])),h=v=>27+123*(v/max)**.4,mid=h(T('in_work'));
+ // Smooth line through [x, half height] points that never overshoots them; sign -1 draws above the middle, 1 below.
+ const curve=(p,sg,first)=>{const n=p.length,d=p.slice(1).map((q,i)=>(q[1]-p[i][1])/(q[0]-p[i][0])),m=p.map((_,i)=>!i?d[0]:i===n-1?d[n-2]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i])),y=v=>(CY+sg*v).toFixed(1);
+  return p.map(([x,v],i)=>{if(!i)return `${first}${x},${y(v)}`;const [u,w]=p[i-1],k=(x-u)/3;return `C${(u+k).toFixed(1)},${y(w+m[i-1]*k)} ${(x-k).toFixed(1)},${y(v-m[i]*k)} ${x},${y(v)}`}).join('')};
+ const L=[...both,intro].map((v,i)=>[X0+i*c,h(v)]).concat([[CX-20,mid]]),half=(g,sg)=>`${curve(L,sg,'M')}V${CY+sg*g}H${X0}Z`;
+ const w=(D1-OUT-8)/6,dx=i=>D1-i*w,Q=[[D1,h(dem[0][1])],...dem.slice(0,5).map((d,i)=>[dx(i+.5),h(d[1])]),[dx(5.5),h(dem[5][1])],[CX+20,mid]].reverse(),dpath=`${curve(Q,-1,'M')}V${CY}H${CX+20}Z${curve(Q,1,'M')}V${CY}H${CX+20}Z`;
+ const label=(x,l)=>l.split('|').map((t,j,q)=>`<text class="l" x="${x}" y="${LY-(q.length-1-j)*15}">${t}</text>`).join('');
+ const num=(x,y,v,size=17)=>`<text x="${x}" y="${(y+size*.35).toFixed(1)}" font-size="${size}" font-weight="600">${v}</text>`;
+ const col=(x,cw,tip,body)=>`<g class="st" data-tip="${tip}"><rect x="${x}" y="${LY-32}" width="${cw}" height="${CY+158-LY+32}" rx="8"/>${body}</g>`;
+ const grad=(id,k,flip)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${flip?D1:X0}" x2="${flip?OUT:IN}" y1="0" y2="0"><stop style="stop-color:var(--${k})" stop-opacity=".2"/><stop offset="1" style="stop-color:var(--${k})" stop-opacity=".62"/></linearGradient>`;
+ const cut=(x,v)=>`M${x},${(CY-v).toFixed(1)}V${CY-gap}M${x},${CY+gap}V${(CY+v).toFixed(1)}`;
+ // Each row of figures sits on one straight line, centred where the funnel's halves are thinnest.
+ const row=(gap+Math.min(...L.slice(0,5).map((p,i)=>(p[1]+L[i+1][1])/2)))/2;
+ const left=FIVE.map((s,i)=>{const x=X0+i*c,m=x+c/2,tr=T(s[1]),wb=T(s[2]),why=s[4]||'Data pending',two=why.split(' ');
+  return col(x,c,`${s[0]}\nTrainings: ${f(tr)}\nWebinars: ${wb?f(wb):why.toLowerCase()}\nTotal: ${f(both[i])}`,`${label(m,s[0])}${num(m,CY-row,f(tr))}${num(m,CY,f(both[i]),18)}${wb?num(m,CY+row,f(wb)):two.map((t,j)=>`<text class="l" x="${m}" y="${(CY+row+4+(j-(two.length-1)/2)*15).toFixed(1)}">${t}</text>`).join('')}`)}).join('');
+ const right=dem.map(([l,v],i)=>col(dx(i+1),w,`${l.replace('|',' ')}: ${f(v)}`,label(dx(i+.5),l)+num(dx(i+.5),CY,f(v)))).join('');
+ const side=(y,k,l)=>`${k?`<rect x="0" y="${(y-6).toFixed(1)}" width="12" height="12" rx="3.5" fill="var(--${k})"/>`:''}<text x="${k?19:0}" y="${(y+5).toFixed(1)}" font-size="14" font-weight="600" style="text-anchor:start">${l}</text>`;
+ const pt=(a,r=R)=>`${(CX+r*Math.cos(a*Math.PI/180)).toFixed(1)},${(CY+r*Math.sin(a*Math.PI/180)).toFixed(1)}`,arc=(a,z,k)=>`<path d="M${pt(a)}A${R} ${R} 0 0 1 ${pt(z)}" stroke="var(--${k})"/>`;
+ return `<section class="card"><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin:6px 0 20px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p>
  <div class="scroll" id="ov"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Participant funnel split into trainings (${f(T('trained'))} trained) and webinars (${f(T('webinar_attendees'))} trained), together ${f(T('work_enabled'))} trained or work-enabled, meeting employer demand at ${f(T('hired'))} hired and ${f(T('in_work'))} youth in work">
- <text x="14" y="24" font-size="16" font-weight="600" style="text-anchor:start">Participants</text><text x="${D1}" y="24" font-size="16" font-weight="600" style="text-anchor:end">Employers, all markets</text>
- ${side(CY-yy,'p1','Trainings')}${side(CY,'','Total')}${side(CY+yy,'web','Webinars')}${left}
- <g data-tip="Introduced to employers: ${f(intro)}">${poly(X1,END,CY-I,CY-mid/2,CY+I,CY+mid/2,'mute',.35)}${num((X1+END)/2,CY,f(intro),18)}</g>${label((X1+END)/2,CY-I,'Introduced|to employers')}${right}
- <circle cx="${CX}" cy="${CY}" r="${R}" fill="var(--card)"/>
- <g fill="none" stroke-width="5"><path d="M${CX} ${CY-R}A${R} ${R} 0 0 0 ${CX-R} ${CY}" stroke="var(--p1)"/><path d="M${CX-R} ${CY}A${R} ${R} 0 0 0 ${CX} ${CY+R}" stroke="var(--web)"/><path d="M${CX} ${CY-R}A${R} ${R} 0 0 1 ${CX} ${CY+R}" stroke="var(--p2)"/></g>
- <text class="s" x="${CX}" y="${CY+8}" font-size="44">${f(T('in_work'))}</text><text class="l" x="${CX}" y="${CY+32}">Youth in work</text>
- <path d="M${CX} ${HY+HR+3}V${CY-R-7}m-5 -6l5 6l5 -6" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
- <circle cx="${CX}" cy="${HY}" r="${HR}" fill="var(--card)" stroke="var(--mute)"/><text class="s" x="${CX}" y="${HY+5}" font-size="25">${f(T('hired'))}</text><text class="l" x="${CX}" y="${HY+24}">Hired</text></svg></div></section>`};
+ <defs>${grad('gt','p1')}${grad('gw','web')}${grad('gd','p2',1)}<clipPath id="cw">${FIVE.map((s,i)=>T(s[2])?`<rect x="${X0+i*c}" y="${CY}" width="${c}" height="170"/>`:'').join('')}<rect x="${X1}" y="${CY}" width="200" height="170"/></clipPath></defs>
+ <text x="0" y="20" font-size="16" font-weight="600" style="text-anchor:start">Participants</text><text x="${W}" y="20" font-size="16" font-weight="600" style="text-anchor:end">Employers, all markets</text>
+ <rect x="${X0}" y="${CY-gap}" width="${CX-X0}" height="${gap*2}" fill="var(--soft)"/>
+ <path d="${half(gap,-1)}" fill="url(#gt)"/><path d="${half(gap,1)}" fill="var(--web)" opacity=".07"/><path d="${half(gap,1)}" fill="url(#gw)" clip-path="url(#cw)"/><path d="${dpath}" fill="url(#gd)"/>
+ <path d="${L.slice(1,6).map(([x,v])=>cut(x,v)).join('')}${[1,2,3,4,5].map(i=>`M${dx(i)},${CY-60}V${CY+60}`).join('')}" stroke="var(--card)" stroke-width="1.5"/>
+ ${left}${col(X1,IN-X1-8,`Introduced to employers: ${f(intro)}`,label((X1+IN-6)/2,'Introduced|to employers')+num((X1+IN-6)/2,CY,f(intro),18))}${right}
+ ${side(CY-row,'p1','Trainings')}${side(CY,'','Total')}${side(CY+row,'web','Webinars')}
+ <circle cx="${CX}" cy="${CY}" r="${R+8}" fill="var(--card)"/><g fill="none" stroke-width="6" stroke-linecap="round">${arc(184,266,'p1')}${arc(94,176,'web')}${arc(-86,86,'p2')}</g>
+ <text class="s" x="${CX}" y="${CY+9}" font-size="50">${f(T('in_work'))}</text><text x="${CX}" y="${CY+33}" font-size="13.5" font-weight="600">Youth in work</text>
+ <path d="M${CX} ${HY+HR+4}V${CY-R-10}m-5 -5l5 5l5 -5" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="${CX}" cy="${HY}" r="${HR}" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/><text class="s" x="${CX}" y="${HY+5}" font-size="26">${f(T('hired'))}</text><text class="l" x="${CX}" y="${HY+23}">Hired</text></svg></div></section>`};
 
 // Trainings + webinars = trained / work-enabled, then one funnel per service with the same five stages.
 const wes=()=>{const tot=T('work_enabled'),TR=T('trained'),WB=T('webinar_attendees');
