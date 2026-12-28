@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f7f9,#14161b);--card:light-dark(#fff,#1d2027);--soft:light-dark(#f9fafb,#23272f);--ink:light-dark(#1e222e,#eceef2);--mute:light-dark(#5c6474,#a5acba);--line:light-dark(#e3e6eb,#343a45);--track:light-dark(#eceef2,#323843);
---p1:light-dark(#257de0,#338ced);--p1p:light-dark(#b5d3f7,#234f82);--p2:light-dark(#f47230,#e76624);--p2p:light-dark(#fbcdb5,#7a3d1e);--p3:light-dark(#00b894,#00a888);--p3p:light-dark(#b3eadf,#0d5548);--web:light-dark(#b0338f,#c94fa8);--webp:light-dark(#efcbe5,#6b2d5a);
+--p1:light-dark(#257de0,#338ced);--p1p:light-dark(#b5d3f7,#234f82);--p2:light-dark(#f47230,#e76624);--p2p:light-dark(#fbcdb5,#7a3d1e);--p3:light-dark(#00b894,#00a888);--p3p:light-dark(#b3eadf,#0d5548);--web:light-dark(#b0338f,#c94fa8);
 --up:light-dark(#1f7a4f,#5fc994);--down:light-dark(#b9282b,#ff8d8a);--done:light-dark(#3b9b6b,#4cae7e);--prog:light-dark(#649bd8,#5b8fc9);--not:light-dark(#c9cdd6,#596070);--block:light-dark(#d23c3c,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -40,13 +40,6 @@ header{margin-bottom:32px}header p{margin-top:8px;font-size:16px}
 .seg{display:flex;gap:2px;height:8px;border-radius:9px;overflow:hidden;margin:8px 0 6px}
 .plan .key{gap:4px 12px}.plan .key i{width:9px;height:9px}
 .row{display:grid;grid-template-columns:minmax(100px,170px) minmax(0,1fr) 60px;gap:12px;align-items:center;margin-bottom:11px;font-size:14px}.row .n{text-align:right}
-.pipe{display:grid;grid-template-columns:minmax(0,1fr) 24px 176px;gap:28px 14px}.track1,.track2{grid-column:1}.track2{border-top:1px solid var(--line);padding-top:24px}.a1,.a2{grid-column:2}.a1{grid-row:1;margin-top:164px}.a2{grid-row:2;align-self:end;margin-bottom:26px}.parr{width:24px;min-width:0;height:24px}
-.out{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:1px solid var(--mute);background:var(--soft);border-radius:12px;padding:20px}.oh{font:600 32px/1.1 "Source Serif 4",Georgia,serif}.ow{font:600 68px/1 "Source Serif 4",Georgia,serif;margin-top:8px}.out .parr{margin:12px 0 4px}
-.pg{display:grid;grid-template-columns:112px repeat(5,minmax(0,1fr)) 32px 124px;grid-template-rows:auto 100px 100px auto;row-gap:8px}.pg.one{grid-template-rows:auto 76px}.pg>[style]{grid-column:calc(var(--s) + 1);grid-row:calc(var(--r) + 1)}
-.ph{align-self:end;text-align:center;font-size:13px;line-height:1.3;color:var(--mute);padding:0 4px}.pn{align-self:center;font-size:14px}.pn b{display:flex;align-items:center;gap:8px}.pn i{flex:none;width:12px;height:12px;border-radius:3px}.pn span{display:block;font-size:12.5px;line-height:1.3;color:var(--mute)}
-.pb{position:relative;display:grid;place-items:center;margin-right:2px}.pb>i{position:absolute;inset:0;background:var(--p);clip-path:polygon(0 var(--a),100% var(--b),100% calc(100% - var(--b)),0 calc(100% - var(--a)))}.pb .n{position:relative;font-size:19px}.pb.none>i{clip-path:none;inset:var(--a) 0;background:none;border:1px dashed var(--c);border-radius:3px}.pb.none .n{font-size:12.5px;font-weight:400;line-height:1.2;color:var(--mute);text-align:center}
-.pj{grid-column:7;grid-row:2/4;width:100%;height:100%;min-width:0}.one .pj{grid-row:2}.pbox{grid-column:8;grid-row:2/4;align-self:center;height:120px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--mute);border-radius:10px;padding:8px;font-size:13px;line-height:1.3;color:var(--mute)}.one .pbox{grid-row:2;height:72px}.pbox b{font-size:26px;line-height:1.2;color:var(--ink)}
-.pt{text-align:center;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.3;color:var(--mute)}.pt b{display:block;font-size:19px;color:var(--ink)}.pg .pn[style*="--r:3"]{align-self:stretch;border-top:1px solid var(--line);padding-top:12px}.key1{background:var(--soft);border-radius:0 0 8px 8px;padding-bottom:8px}
 .wes{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:12px;align-items:stretch;font-size:14px}.op{align-self:center;text-align:center;font-size:24px;color:var(--mute)}.wtot,.wr{border-radius:9px;padding:15px 18px;border:1px solid var(--line)}.wtot{background:var(--soft)}.wr{border-left:4px solid var(--c)}.wes .v{font-size:30px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}.wes sup{font-size:14px;margin-left:6px;line-height:0;color:var(--mute)}
 .funs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fun{border:1px solid var(--line);border-radius:9px;padding:18px 18px 8px}
 .fr{display:grid;grid-template-columns:84px minmax(0,1fr) 54px 56px;gap:12px;align-items:center;line-height:20px;margin-bottom:11px;font-size:14px}.fr>.n{text-align:right}.fr>.n.mute{font-weight:400;font-size:13px}.fh{grid-template-columns:minmax(0,1fr) auto auto;margin-bottom:14px}.fh>b{font-size:15px}.fh>span{font-size:13px;color:var(--mute)}.nil{grid-column:2/-1;height:20px;line-height:18px;padding-left:8px;font-size:13px;color:var(--mute);border:1px dashed var(--line);border-radius:4px}
@@ -57,21 +50,19 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;bord
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{white-space:nowrap;font-size:13px;font-weight:500;color:var(--mute)}th,td{padding:8px 0 8px 12px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
 .scroll{overflow-x:auto}.full{min-width:680px}.full .grp td{font-weight:600;padding-top:20px}
 summary{cursor:pointer;font:600 21px "Source Serif 4",Georgia,serif;min-height:32px}summary:focus-visible{outline:2px solid var(--p1);outline-offset:4px}
-svg{display:block}
+svg{display:block;width:100%;min-width:800px}svg text{fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums}svg .l{fill:var(--mute);font-size:13px}svg .s{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:7px;white-space:pre-line;max-width:240px}
 .ttl{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;margin-bottom:4px}
 .lanes{display:grid;gap:10px}.lane{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .lname{align-self:center;padding:0 0 0 18px;font-weight:600}.stage{padding:14px 8px 14px 16px;border-left:1px solid var(--line);font-size:14px}
 .cnt{font-size:24px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}.cnt sup{font-size:13px;font-weight:600;margin-left:5px;color:var(--mute);line-height:0}.sub{font-size:13px;color:var(--mute)}.sub span{display:block;font-weight:500}
 .now{border:2px solid var(--p1);background:var(--card)}.now .cnt{font-size:30px;line-height:1.2}.now .cnt sup{color:var(--ink);font-size:14px}
-@media(max-width:1080px){.pipe{grid-template-columns:minmax(0,1fr) 20px 132px;gap:28px 8px}.pg{grid-template-columns:98px repeat(5,minmax(0,1fr)) 20px 98px}.pb .n,.pt b{font-size:16px}.ph{font-size:12px;padding:0 2px}.pbox b{font-size:22px}.out{padding:12px}}
-@media(max-width:860px){.pipe{grid-template-columns:minmax(0,1fr);gap:16px}.pipe>*{grid-column:1!important;grid-row:auto!important}.a1{display:none}.a2{margin:0;justify-self:center;transform:rotate(90deg);order:2}.out{order:3}.track2{order:1}
-.pg,.pg.one{grid-template-columns:76px repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:12px 10px}.pg.one{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.pg>[style]{grid-column:calc(var(--r) + 1);grid-row:calc(var(--s) + 1)}.ph{align-self:center;text-align:left;padding:0;font-size:14px}.pn{align-self:start}.pg .pn[style*="--r:3"]{border:0;padding:0;align-self:start}.pn span{display:none}.pb{display:block;margin:0}.pb .n{font-size:16px}.pb>i{position:static;display:block;height:8px;width:var(--w);clip-path:none;background:var(--c);border-radius:0 4px 4px 0}.pb.none>i{display:none}.pb{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;justify-content:center}.pn b{gap:6px;font-size:13px;line-height:1.3}.pn i{width:10px;height:10px}.pb.none .n{text-align:left}.pt{border:0;padding:0;text-align:left;align-self:center}.pt b{font-size:16px}.key1{background:none}.pj{display:none}.pbox,.one .pbox{grid-column:1/-1;grid-row:7;height:auto;padding:12px}.wes,.funs{grid-template-columns:minmax(0,1fr)}.op{line-height:1}.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lane{display:block}.lname{padding:14px 12px 10px}.stage{border-left:0;border-top:1px solid var(--line);padding:10px 12px;min-height:134px}.now .cnt,.cnt{font-size:22px;line-height:1.35}main{padding:28px 16px 40px}.g3,.g21{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:20px}h1{font-size:32px}.row{grid-template-columns:100px minmax(0,1fr) 52px}}
+@media(max-width:860px){.wes,.funs{grid-template-columns:minmax(0,1fr)}.op{line-height:1}.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lane{display:block}.lname{padding:14px 12px 10px}.stage{border-left:0;border-top:1px solid var(--line);padding:10px 12px;min-height:134px}.now .cnt,.cnt{font-size:22px;line-height:1.35}main{padding:28px 16px 40px}.g3,.g21{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:20px}h1{font-size:32px}.row{grid-template-columns:100px minmax(0,1fr) 52px}}
 </style></head><body>
 <main><header><div><h1>TTS Pillar Dashboard</h1><p class="mute">Data source: monday.com</p></div><div class="rf"><span id="rmsg" role="status"></span><button id="refresh" type="button" title="Get the latest figures from monday.com" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Refresh</span></button></div></header><div id="app"></div></main><div id="tip" hidden></div>
 <script type="application/json" id="data">
 {
-"at":1798475246231,
+"at":1798476234541,
 "asOf":"2026-12-28",
 "webinar":"ok",
 "copied":"28 December 2026",
@@ -121,28 +112,30 @@ const market=mk=>{const segs=P.segments.filter(s=>s.market===mk&&s.stages[0]),n=
 
 // The five stages both work-enabling services go through: [label, trainings, webinars, both, note while webinars have no figure].
 const FIVE=[['Mobilized','mobilized','web_mobilized','wes_mobilized'],['Baseline','baseline','web_baseline','','Not applicable'],['Orientation','orientation','web_orientation','wes_orientation'],['Trained','trained','webinar_attendees','work_enabled'],['Endline','endline','web_endline','','None yet']];
-// Everything reads left to right on one grid: participants (trainings above webinars) and employers each end in a box, and both lead to the outcome.
-// s = stage column (0 is the row name), r = row (0 is the stage name). On phones the two swap, so stages run down the page.
-// Band heights are compressed so 11 and 22,168 both stay readable; the larger figure is always the taller band.
+// Participants are one funnel tapering towards the outcome, split along its length: trainings on top, webinars below, both services together in between.
+// The funnel's height follows the total at each stage (compressed, so 11 and 22,416 both stay readable). The two halves are equal: the split shows the services, not their size.
 const overview=()=>{
- const dem=[['Leads identified',0],['1st meetings',1],['Follow-up meetings',2],['MoUs signed',3],['Requests materialized',4]].map(([l,i])=>[l,sum(s=>s.stages[i])]),seats=sum(s=>s.seats);
- const max=Math.max(...dem.map(d=>d[1]),...FIVE.map(s=>Math.max(T(s[1]),T(s[2])))),h=v=>v>0?36+64*(v/max)**.4:36;
- const at=(s,r,cls,body,more='')=>`<div class="${cls}" style="--s:${s};--r:${r}${more}">${body}</div>`;
- const name=(r,l,sub,col)=>at(0,r,'pn',`<b>${col?`<i style="background:var(--${col})"></i>`:''}${l}</b>${sub?`<span>${sub}</span>`:''}`);
- // v: figures by stage; a stage without one keeps the band's height, dashed, with its reason.
- const band=(r,v,col,who,labels,why=[])=>v.map((x,i)=>{const before=v.slice(0,i).reverse().find(y=>y>0),next=v.slice(i+1).find(y=>y>0),none=!x,A=h(none?before||next:x),B=h(next||(none?before:x));
-  return at(i+1,r,'pb'+(none?' none':''),`<i></i><span class="n">${none?why[i]||'Data pending':f(x)}</span>`,`;--a:${(100-A)/2}%;--b:${(100-B)/2}%;--w:${x/Math.max(...v)*100}%;--c:var(--${col});--p:var(--${col}p)" data-tip="${who}\n${labels[i]}: ${none?(why[i]||'data pending').toLowerCase():f(x)}`)}).join('');
- const end=v=>h(v.filter(x=>x>0).pop()),tr=FIVE.map(s=>T(s[1])),wb=FIVE.map(s=>T(s[2])),names=FIVE.map(s=>s[0]);
- const poly=(y,e,a,b,col)=>`<polygon points="0,${y-e/2} 40,${a} 40,${b} 0,${y+e/2}" fill="var(--${col}p)"/>`;
- const box=(v,l)=>`<div class="pbox"><b>${f(v)}</b><span>${l}</span></div>`,arrow='<svg class="parr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6l6 6-6 6" fill="none" stroke="var(--mute)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- return `<section class="card"><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin:6px 0 22px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p>
- <div class="pipe"><div class="track1"><h3>Participants</h3><div class="pg">${names.map((l,i)=>at(i+1,0,'ph',l)).join('')}
- ${name(1,'Trainings','','p1')}${band(1,tr,'p1','Trainings',names)}${name(2,'Webinars','Career conversations','web')}${band(2,wb,'web','Webinars',names,FIVE.map(s=>s[4]))}
- <svg class="pj" viewBox="0 0 40 208" preserveAspectRatio="none" aria-hidden="true">${poly(50,end(tr),44,103,'p1')}${poly(158,end(wb),105,164,'web')}</svg>${box(T('handover'),'Introduced to employers')}
- ${name(3,'Both services')}${FIVE.map((s,i)=>at(i+1,3,'pt'+(i===3?' key1':''),s[3]?`<b>${f(T(s[3]))}</b>${i===3?'<span>work-enabled</span>':''}`:'')).join('')}</div></div>
- <div class="a1">${arrow}</div><div class="out"><p>Hired</p><p class="oh">${f(T('hired'))}</p><svg class="parr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-6-6l6 6 6-6" fill="none" stroke="var(--mute)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="ow">${f(T('in_work'))}</p><p><b>Youth in work</b></p></div>
- <div class="track2"><h3>Employers</h3><div class="pg one">${dem.map(([l],i)=>at(i+1,0,'ph',l)).join('')}${name(1,'Companies','All markets','p2')}${band(1,dem.map(d=>d[1]),'p2','Employers',dem.map(d=>d[0]))}
- <svg class="pj" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true">${poly(50,end(dem.map(d=>d[1])),3,97,'p2')}</svg>${box(seats,'Seats requested')}</div></div><div class="a2">${arrow}</div></div></section>`};
+ const W=1180,H=424,CY=250,CX=640,R=74,HR=44,HY=CY-R-68,X0=104,c=73,X1=X0+5*c,END=CX-R-12,D0=CX+R+12,D1=W-14,gap=22;
+ const dem=[['Leads|identified',0],['1st|meetings',1],['Follow-up|meetings',2],['MoUs|signed',3],['Requests|materialized',4]].map(([l,i])=>[l,sum(s=>s.stages[i])]).concat([['Seats|requested',sum(s=>s.seats)]]);
+ const both=FIVE.map(s=>T(s[1])+T(s[2])),max=Math.max(...both,...dem.map(d=>d[1])),h=v=>v>0?54+246*(v/max)**.4:54,intro=T('handover'),mid=h(T('in_work'));
+ const label=(x,top,l)=>l.split('|').map((t,j,q)=>`<text class="l" x="${x}" y="${top-9-(q.length-1-j)*15}">${t}</text>`).join('');
+ const num=(x,y,v,size=17)=>`<text x="${x}" y="${y+size*.35}" font-size="${size}" font-weight="600">${v}</text>`;
+ const poly=(x,n,a,b,p,q,fill,o,more='')=>`<polygon points="${x},${a} ${n},${b} ${n},${q} ${x},${p}" fill="var(--${fill})" opacity="${o}"${more}/>`;
+ const left=FIVE.map((s,i)=>{const x=X0+i*c,n=x+c-3,m=x+(c-3)/2,A=h(both[i])/2,B=h(i<4?both[i+1]:intro)/2,o=.26+.07*i,half=(A+B)/2,yT=CY-(half+gap)/2,yW=CY+(half+gap)/2,tr=T(s[1]),wb=T(s[2]),why=s[4]||'Data pending';
+  return `<g data-tip="${s[0]}\nTrainings: ${f(tr)}\nWebinars: ${wb?f(wb):why.toLowerCase()}\nTotal: ${f(both[i])}">${poly(x,n,CY-A,CY-B,CY-gap,CY-gap,'p1',o)}${poly(x,n,CY-gap+3,CY-gap+3,CY+gap-3,CY+gap-3,'mute',.13)}${wb?poly(x,n,CY+gap,CY+gap,CY+A,CY+B,'web',o):`<polygon points="${x+.5},${CY+gap+.5} ${n-.5},${CY+gap+.5} ${n-.5},${CY+B-.5} ${x+.5},${CY+A-.5}" fill="var(--web)" fill-opacity=".05" stroke="var(--web)" stroke-dasharray="4 4"/>`}${num(m,yT,f(tr))}${num(m,CY,f(both[i]),18)}${wb?num(m,yW,f(wb)):(half>50?why.split(' '):[why]).map((t,j,q)=>`<text class="l" x="${m}" y="${yW+4+(j-(q.length-1)/2)*15}">${t}</text>`).join('')}</g>${label(m,CY-A,s[0])}`}).join('');
+ const side=(y,col,l)=>`${col?`<rect x="14" y="${y-6}" width="12" height="12" rx="3" fill="var(--${col})"/>`:''}<text x="${col?32:14}" y="${y+5}" font-size="14" font-weight="600" style="text-anchor:start">${l}</text>`;
+ const yy=((h(both[0])+h(both[1]))/4+gap)/2,I=h(intro)/2;
+ const w=(D1-D0)/dem.length,right=dem.map(([l,v],i)=>{const o=D1-i*w,n=o-w+3,A=h(v)/2,B=(dem[i+1]?h(dem[i+1][1]):mid)/2;return `<g data-tip="${l.replace('|',' ')}: ${f(v)}">${poly(o,n,CY-A,CY-B,CY+A,CY+B,'p2',.26+.07*i)}${num(o-w/2+1.5,CY,f(v))}</g>${label(o-w/2,CY-Math.max(A,B),l)}`}).join('');
+ return `<section class="card"><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin:6px 0 12px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p>
+ <div class="scroll" id="ov"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Participant funnel split into trainings (${f(T('trained'))} trained) and webinars (${f(T('webinar_attendees'))} trained), together ${f(T('work_enabled'))} trained or work-enabled, meeting employer demand at ${f(T('hired'))} hired and ${f(T('in_work'))} youth in work">
+ <text x="14" y="24" font-size="16" font-weight="600" style="text-anchor:start">Participants</text><text x="${D1}" y="24" font-size="16" font-weight="600" style="text-anchor:end">Employers, all markets</text>
+ ${side(CY-yy,'p1','Trainings')}${side(CY,'','Total')}${side(CY+yy,'web','Webinars')}${left}
+ <g data-tip="Introduced to employers: ${f(intro)}">${poly(X1,END,CY-I,CY-mid/2,CY+I,CY+mid/2,'mute',.35)}${num((X1+END)/2,CY,f(intro),18)}</g>${label((X1+END)/2,CY-I,'Introduced|to employers')}${right}
+ <circle cx="${CX}" cy="${CY}" r="${R}" fill="var(--card)"/>
+ <g fill="none" stroke-width="5"><path d="M${CX} ${CY-R}A${R} ${R} 0 0 0 ${CX-R} ${CY}" stroke="var(--p1)"/><path d="M${CX-R} ${CY}A${R} ${R} 0 0 0 ${CX} ${CY+R}" stroke="var(--web)"/><path d="M${CX} ${CY-R}A${R} ${R} 0 0 1 ${CX} ${CY+R}" stroke="var(--p2)"/></g>
+ <text class="s" x="${CX}" y="${CY+8}" font-size="44">${f(T('in_work'))}</text><text class="l" x="${CX}" y="${CY+32}">Youth in work</text>
+ <path d="M${CX} ${HY+HR+3}V${CY-R-7}m-5 -6l5 6l5 -6" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
+ <circle cx="${CX}" cy="${HY}" r="${HR}" fill="var(--card)" stroke="var(--mute)"/><text class="s" x="${CX}" y="${HY+5}" font-size="25">${f(T('hired'))}</text><text class="l" x="${CX}" y="${HY+24}">Hired</text></svg></div></section>`};
 
 // Trainings + webinars = trained / work-enabled, then one funnel per service with the same five stages.
 const wes=()=>{const tot=T('work_enabled'),TR=T('trained'),WB=T('webinar_attendees');
@@ -172,8 +165,9 @@ ${pillar('Transitioning Youth to Work','Univelcity','p2',`<div class="g4">${tile
 ${pillar('Policy and Ecosystem Advocacy','PIC','p3',`<div class="g21" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div><h3>Infrastructure seats unlocked</h3><p class="big">${f(T('seats'))}</p>${paceLine('seats',' since Nov 2026')}</div><div><h3>Seats unlocked per month</h3>${seatRate.map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${v/sm*100}%;background:var(--${c})"></i></div><span class="n">${f(v)}</span></div>`).join('')}</div></div>`)}
 ${full()}`;
 };
+const centre=()=>{const ov=document.getElementById('ov');ov.scrollLeft=(ov.scrollWidth-ov.clientWidth)/2}; // phones open on the centre
 let shown=JSON.parse(document.getElementById('data').textContent);
-const show=d=>{const open=document.querySelector('details')?.open;draw(d);shown=d;if(open)document.querySelector('details').open=true};
+const show=d=>{const open=document.querySelector('details')?.open;draw(d);shown=d;if(open)document.querySelector('details').open=true;centre()};
 show(shown);
 // Refresh button. LIVE is filled in only on the public copy; without it the button stays hidden.
 const LIVE='https://script.google.com/macros/s/AKfycbxMItmzlpkcqc6eKAdZViJw5JzjWqoxQR6AO41mVbytftNhM2I-Mnio5pbgjuEzmQJwmw/exec';
