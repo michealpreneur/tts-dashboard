@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f7f9,#14161b);--card:light-dark(#fff,#1d2027);--soft:light-dark(#f9fafb,#23272f);--ink:light-dark(#1e222e,#eceef2);--mute:light-dark(#5c6474,#a5acba);--line:light-dark(#e3e6eb,#343a45);--track:light-dark(#eceef2,#323843);
---p1:light-dark(#257de0,#338ced);--p1p:light-dark(#b5d3f7,#234f82);--p2:light-dark(#f47230,#e76624);--p2p:light-dark(#fbcdb5,#7a3d1e);--p3:light-dark(#00b894,#00a888);--p3p:light-dark(#b3eadf,#0d5548);
+--p1:light-dark(#257de0,#338ced);--p1p:light-dark(#b5d3f7,#234f82);--p2:light-dark(#f47230,#e76624);--p2p:light-dark(#fbcdb5,#7a3d1e);--p3:light-dark(#00b894,#00a888);--p3p:light-dark(#b3eadf,#0d5548);--web:light-dark(#b0338f,#c94fa8);
 --up:light-dark(#1f7a4f,#5fc994);--down:light-dark(#b9282b,#ff8d8a);--done:light-dark(#3b9b6b,#4cae7e);--prog:light-dark(#649bd8,#5b8fc9);--not:light-dark(#c9cdd6,#596070);--block:light-dark(#d23c3c,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -59,7 +59,7 @@ svg{display:block;width:100%;min-width:800px}svg text{fill:var(--ink);text-ancho
 <main><header><div><h1>TTS Pillar Dashboard</h1><p class="mute">Data source: monday.com</p></div><div class="rf"><span id="rmsg" role="status"></span><button id="refresh" type="button" title="Get the latest figures from monday.com" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Refresh</span></button></div></header><div id="app"></div></main><div id="tip" hidden></div>
 <script type="application/json" id="data">
 {
-"at":1798445117535,
+"at":1798448799703,
 "asOf":"2026-12-28",
 "webinar":"ok",
 "copied":"28 December 2026",
@@ -107,14 +107,20 @@ const market=mk=>{const segs=P.segments.filter(s=>s.market===mk&&s.stages[0]),n=
  return `<div class="mk"><div class="mhead"><h4>${mk}</h4><span class="note">${n} ${n===1?'lead':'leads'}</span></div>${segs.map(s=>`<p style="margin-bottom:8px"><b>${s.type==='BPO'?'BPOs':'Corporate businesses'}</b>${s.lost?` <span class="note">${s.lost} lost</span>`:''}</p>${STG.map((l,i)=>`<div class="mrow"><div><span class="mute">${l}</span><i style="width:${s.stages[i]/s.stages[0]*100}%"></i></div><span class="n">${f(s.stages[i])}</span></div>`).join('')}<dl>${[['Seats requested',s.seats],['Hired',s.hired],['Youth in work',s.inWork]].map(([l,v])=>`<div><dt>${l}</dt><dd>${f(v)}</dd></div>`).join('')}</dl>`).join('')||'<p class="mute">No companies on the pipeline board yet.</p>'}</div>`};
 
 const overview=()=>{
- const W=1120,H=450,CY=272,R=78,HR=46,HY=CY-R-72,CX=W/2,PAD=20,SIDE=CX-R-14-PAD;
- const sup=[['Mobilized',T('mobilized')],['Baseline',T('baseline')],['Orientation',T('orientation')],['Trained|only',T('trained')],['Introduced|to employers',T('handover')]];
+ const W=1120,H=464,CY=272,R=78,HR=46,HY=CY-R-72,CX=W/2,PAD=20,SIDE=CX-R-14-PAD;
+ const sup=[['Mobilized',T('mobilized')],['Baseline',T('baseline')],['Orientation',T('orientation')],['Trained /|work-enabled',T('work_enabled')],['Introduced|to employers',T('handover')]];
  const dem=[['Leads|identified',0],['1st|meetings',1],['Follow-up|meetings',2],['MoUs|signed',3],['Requests|materialized',4]].map(([l,i])=>[l,sum(s=>s.stages[i])]).concat([['Seats|requested',sum(s=>s.seats)]]);
  const max=Math.max(...sup.concat(dem).map(s=>s[1])),h=v=>v>0?14+206*Math.log10(v+1)/Math.log10(max+1):14,mid=h(T('in_work'));
  const side=(st,d,c)=>{const w=SIDE/st.length;return st.map(([l,v],i)=>{const o=d>0?PAD+i*w:W-PAD-i*w,n=o+d*(w-3),a=h(v),b=st[i+1]?h(st[i+1][1]):mid,x=o+d*w/2,ls=l.split('|'),y=CY-Math.max(a,b)/2-12;
   return `<polygon data-tip="${l.replace('|',' ')}: ${f(v)}" points="${o},${CY-a/2} ${n},${CY-b/2} ${n},${CY+b/2} ${o},${CY+a/2}" fill="var(--${c})" opacity="${.3+.7*(i+1)/st.length}"/><text x="${x}" y="${y-(ls.length-1)*15-18}" font-size="17" font-weight="600">${f(v)}</text>${ls.map((t,j)=>`<text class="l" x="${x}" y="${y-(ls.length-1-j)*15}">${t}</text>`).join('')}`}).join('')};
- return `<section class="card"><div class="head" style="margin-bottom:8px"><div><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin-top:6px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p></div><div class="key"><span><i style="background:var(--p1)"></i>Talent supply</span><span><i style="background:var(--p2)"></i>Employer demand</span></div></div>
- <div class="scroll" id="ov"><svg viewBox="0 55 ${W} ${H-55}" role="img" aria-label="Talent supply and employer demand converging on ${f(T('hired'))} hired and ${f(T('in_work'))} youth in work">${side(sup,1,'p1')}${side(dem,-1,'p2')}
+ // Career conversations (webinars): the same women pass through mobilized, orientation and trained, so the stream keeps one width.
+ // It runs along the lower edge of the funnel, is faded at baseline (no figure there) and merges after trained.
+ const web=T('webinar_attendees'),TH=22,w0=SIDE/sup.length,edge=i=>h(sup[i][1])/2;
+ const stream=web?sup.slice(0,4).map(([l,v],i)=>{const o=PAD+i*w0,n=o+w0-3,x=o+w0/2,a=CY+edge(i),b=CY+edge(i+1),name=l.replace('|',' '),y=Math.max(a,b)+22,at=i===1;
+  const note=i===3?[`${f(T('trained'))} + ${f(web)}`,'combined']:[`incl. ${f(web)}`,'from webinars'];
+  return `<g data-tip="${at?'Career conversations: no baseline figure':i===3?`Conventional training: ${f(T('trained'))}\nCareer conversations (webinars): ${f(web)}`:`${name}: ${f(v)}\nof which career conversations (webinars): ${f(web)}`}"><polygon points="${o},${a-TH-3} ${n},${b-TH-3} ${n},${b} ${o},${a}" fill="var(--card)"/><polygon points="${o},${a-TH} ${n},${b-TH} ${n},${b} ${o},${a}" fill="var(--web)" opacity="${at?.25:1}"/></g>${at?'':`<text x="${x}" y="${y}" font-size="14" font-weight="600">${note[0]}</text><text class="l" x="${x}" y="${y+16}">${note[1]}</text>`}`}).join(''):'';
+ return `<section class="card"><div class="head" style="margin-bottom:8px"><div><h2>Demand-Supply Pipeline Overview</h2><p class="mute" style="margin-top:6px">Talent supply and employer demand narrowing towards the one outcome that matters: youth in work.</p></div><div class="key"><span><i style="background:var(--p1)"></i>${T('webinar_attendees')?'Conventional training':'Talent supply'}</span>${T('webinar_attendees')?'<span><i style="background:var(--web)"></i>Career conversations (webinars)</span>':''}<span><i style="background:var(--p2)"></i>Employer demand</span></div></div>
+ <div class="scroll" id="ov"><svg viewBox="0 55 ${W} ${H-55}" role="img" aria-label="Talent supply and employer demand converging on ${f(T('hired'))} hired and ${f(T('in_work'))} youth in work">${side(sup,1,'p1')}${stream}${side(dem,-1,'p2')}
  <circle cx="${CX}" cy="${CY}" r="${R}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
  <path d="M${CX} ${CY-R}A${R} ${R} 0 0 0 ${CX} ${CY+R}" fill="none" stroke="var(--p1)" stroke-width="5"/><path d="M${CX} ${CY-R}A${R} ${R} 0 0 1 ${CX} ${CY+R}" fill="none" stroke="var(--p2)" stroke-width="5"/>
  <text class="s" x="${CX}" y="${CY+8}" font-size="44">${f(T('in_work'))}</text><text class="l" x="${CX}" y="${CY+32}">Youth in work</text>
